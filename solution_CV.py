@@ -8,7 +8,17 @@ def extract_features(matrices: np.ndarray):
     # REPLACE TO YOUR CODE
     features = []
     for matrix in matrices:
-        feature = [matrix.max(), matrix.std(), matrix.mean()]
+        # matrix[i][j]
+        for i in range(0,28,7):
+            for j in range(0,28,7):
+                summ = 0
+                for k1 in range(i,i+7):
+                    for k2 in range(j,j+7):
+                        summ += matrix[k1][k2]
+                feature.append(summ)
+                
+        feature.append(matrix.std())
+        feature.appenf(matrix.mean())
         features.append(feature)
     return features
 
